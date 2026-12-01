@@ -10,9 +10,9 @@ Staff have a dashboard to view the orders and manage the tables.
 
 ## Resources
 
-Order            table, dishes, status (pending, served, canceled), time placed
-Dish             name, price, category (starter, main, dessert)
-RestaurantTable  table number, token (UUID)
+Order: table, dishes, status (pending, served, canceled), time placed
+Dish: name, price, category (starter, main, dessert)
+RestaurantTable: table number, token (UUID)
 
 ## use cases
 
