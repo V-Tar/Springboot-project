@@ -9,10 +9,10 @@ Lets people order food as soon as they sit down at the table and get ready to ea
 Staff have a dashboard to view the orders and manage the tables.
 
 ## Resources
-| Resources       | Fields
-| Order           | table, dishes, status (pending, served, canceled), time placed
-| Dish            | name, price, category (starter, main, dessert)
-| RestaurantTable | table number, token (UUID)
+
+Order            table, dishes, status (pending, served, canceled), time placed
+Dish             name, price, category (starter, main, dessert)
+RestaurantTable  table number, token (UUID)
 
 ## use cases
 
