@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${title}">Menu</title>
+</head>
+<body>
+<h1 th:text="${title}">Menu</h1>
+<ul>
+    <li th:each="dish : ${dishes}">
+        <strong th:text="${dish.category}">Dish category</strong>
+        <span th:text="${dish.name}">Dish name</span>
+        <span th:text="${dish.price}">Dish price</span> kr
+        <br>
+        <span th:text="${dish.description}">Dish description</span>
+    </li>
+</ul>
+</body>
+</html>
