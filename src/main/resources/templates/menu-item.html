@@ -2,15 +2,21 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
     <title th:text="${dish.name}">Dish</title>
 </head>
 <body>
-<h1 th:text="${dish.name}">Dish name</h1>
-
-<p><strong>Category:</strong> <span th:text="${dish.category}">Category</span></p>
-<p><strong>Price:</strong> <span th:text="${dish.price}">0</span> kr</p>
-<p th:text="${dish.description}">Description</p>
-
-<a th:href="@{/menu}">Back to the menu</a>
+<div class="container py-4">
+    <article class="card mx-auto" style="max-width: 32rem;">
+        <div class="card-body">
+            <span class="badge text-bg-secondary" th:text="${dish.category}">Category</span>
+            <h1 class="h3 card-title mt-2" th:text="${dish.name}">Dish name</h1>
+            <p class="card-text" th:text="${dish.description}">Description</p>
+            <p class="fs-4 fw-bold"><span th:text="${dish.price}">0</span> kr</p>
+            <a class="btn btn-outline-secondary" th:href="@{/menu}">Back to the menu</a>
+        </div>
+    </article>
+</div>
 </body>
 </html>

@@ -41,3 +41,4 @@ PostgreSQL because it will be a fixed structure database.
 ## planned features
 1. QR code scanning
 2. Payment before order 
+3. Background images for dishes
