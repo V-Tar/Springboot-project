@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${dish.name}">Dish</title>
+</head>
+<body>
+<h1 th:text="${dish.name}">Dish name</h1>
+
+<p><strong>Category:</strong> <span th:text="${dish.category}">Category</span></p>
+<p><strong>Price:</strong> <span th:text="${dish.price}">0</span> kr</p>
+<p th:text="${dish.description}">Description</p>
+
+<a th:href="@{/menu}">Back to the menu</a>
+</body>
+</html>
