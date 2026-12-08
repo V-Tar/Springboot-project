@@ -9,7 +9,7 @@
 <ul>
     <li th:each="dish : ${dishes}">
         <strong th:text="${dish.category}">Dish category</strong>
-        <span th:text="${dish.name}">Dish name</span>
+        <a th:href="@{/menu/{id}(id=${dish.id})}" th:text="${dish.name}">Dish name</a>
         <span th:text="${dish.price}">Dish price</span> kr
         <br>
         <span th:text="${dish.description}">Dish description</span>
