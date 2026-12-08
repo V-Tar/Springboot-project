@@ -1,11 +1,31 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Demo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <title>Choose your table</title>
 </head>
-<body>
-<h1>Hello World</h1>
-<p>This is a demo</p>
+<body class="bg-body-tertiary">
+
+<header class="bg-dark text-white py-3 mb-4">
+    <div class="container">
+        <h1 class="h2 fw-bold mb-0">Welcome!</h1>
+        <p class="text-white-50 mb-0">Choose your table to see the menu.</p>
+    </div>
+</header>
+
+<main class="container pb-5">
+    <div class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-3">
+        <div class="col" th:each="table : ${tables}">
+            <article class="card h-100 border-0 shadow-sm text-center">
+                <div class="card-body py-4">
+                    <p class="text-muted small mb-1">Table</p>
+                    <p class="display-6 fw-bold mb-0" th:text="${table.tableNumber}">0</p>
+                </div>
+            </article>
+        </div>
+    </div>
+</main>
 </body>
 </html>
