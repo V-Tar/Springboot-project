@@ -14,7 +14,7 @@
             <h1 class="h3 card-title mt-2" th:text="${dish.name}">Dish name</h1>
             <p class="card-text" th:text="${dish.description}">Description</p>
             <p class="fs-4 fw-bold"><span th:text="${dish.price}">0</span> kr</p>
-            <a class="btn btn-outline-secondary" th:href="@{/menu}">Back to the menu</a>
+            <a class="btn btn-outline-secondary" th:href="${table} ? @{/tables/{tid}/menu(tid=${table.id})} : @{/menu}">Back to the menu</a>
         </div>
     </article>
 </div>

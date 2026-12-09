@@ -15,7 +15,10 @@
 <header class="bg-dark text-white py-3 mb-4">
     <div class="container">
         <h1 class="h2 fw-bold mb-0" th:text="${title}">Menu</h1>
-        <p class="text-white-50 mb-0">Pick a dish to see more details.</p>
+        <p class="text-white-50 mb-0" th:if="${table}">
+            Table <span th:text="${table.tableNumber}">0</span>
+        </p>
+        <p class="text-white-50 mb-0" th:unless="${table}">Pick a dish to see more details.</p>
     </div>
 </header>
 
@@ -42,7 +45,8 @@
                 <div class="card-footer bg-transparent border-0 d-flex justify-content-between align-items-center pb-3">
                     <span class="fs-5 fw-bold"><span th:text="${dish.price}">0</span> kr</span>
                     <a class="btn btn-outline-primary btn-sm stretched-link"
-                       th:href="@{/menu/{id}(id=${dish.id})}">Details</a>
+                       th:href="${table} ? @{/tables/{tid}/menu/{did}(tid=${table.id}, did=${dish.id})}
+                     : @{/menu/{id}(id=${dish.id})}">Details</a>
                 </div>
             </article>
         </div>

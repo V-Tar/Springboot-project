@@ -22,6 +22,7 @@
                 <div class="card-body py-4">
                     <p class="text-muted small mb-1">Table</p>
                     <p class="display-6 fw-bold mb-0" th:text="${table.tableNumber}">0</p>
+                    <a class="stretched-link" th:href="@{/tables/{id}/menu(id=${table.id})}"></a>
                 </div>
             </article>
         </div>
