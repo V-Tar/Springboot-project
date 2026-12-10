@@ -1,10 +1,13 @@
 package com.example.demo.controller;
 
 import com.example.demo.form.DishForm;
+import com.example.demo.model.Dish;
 import com.example.demo.service.DishService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 @Controller
@@ -20,5 +23,10 @@ public class StaffDishController {
     public String newDish(Model model) {
         model.addAttribute("dishForm", new DishForm());
         return "staff/dish-form";
+    }
+    @PostMapping
+    public String saveDish(@ModelAttribute("dishForm") DishForm form) {
+        Dish saved = dishService.saveDish(form);
+        return "redirect:/menu/" + saved.getId();
     }
 }

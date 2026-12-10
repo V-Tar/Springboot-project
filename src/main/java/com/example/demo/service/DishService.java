@@ -1,5 +1,6 @@
 package com.example.demo.service;
 
+import com.example.demo.form.DishForm;
 import com.example.demo.model.Dish;
 import com.example.demo.repository.DishRepository;
 import org.springframework.stereotype.Service;
@@ -17,5 +18,8 @@ public class DishService {
     }
     public Dish getDishById(int id) {
         return dishRepository.findById(id).orElse(null);
+    }
+    public Dish saveDish(DishForm form) {
+        return dishRepository.save(new Dish(form.getName(), form.getDescription(), form.getPrice(), form.getCategory()));
     }
 }

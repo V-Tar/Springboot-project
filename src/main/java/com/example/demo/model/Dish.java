@@ -19,15 +19,16 @@ public class Dish {
     protected Dish() {
     }
 
-    public Dish(int id, String name, String description, int price, String category) {
-        this.id = id;
+    public Dish(String name, String description, int price, String category) {
         this.name = name;
         this.description = description;
         this.price = price;
         this.category = category;
     }
 
-    public int getId() { return id; }
+    public int getId() {
+        return id;
+    }
 
     public String getName() {
         return name;
