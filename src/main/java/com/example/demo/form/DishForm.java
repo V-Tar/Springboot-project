@@ -1,18 +1,25 @@
 package com.example.demo.form;
 
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.*;
+
+import java.math.BigDecimal;
 
 public class DishForm {
 
     @NotBlank(message = "Name cannot be empty")
+    @Size(max = 50, message = "Name cannot be more than 50 characters")
     private String name;
+
+    @Size(max = 200, message = "Description cannot be more than 200 characters")
     private String description;
+
     @NotNull(message = "Price cannot be empty")
     @Positive(message = "Price must be positive")
-    private Integer price;
+    @Max(value = 10000, message = "Price cannot be more than 10000")
+    private BigDecimal price;
+
     @NotBlank(message = "Category cannot be empty")
+    @Size(max = 30, message = "Category cannot be more than 30 characters")
     private String category;
 
     public void setName(String name) {
@@ -21,7 +28,7 @@ public class DishForm {
     public void setDescription(String description) {
         this.description = description;
     }
-    public void setPrice(Integer price) {
+    public void setPrice(BigDecimal price) {
         this.price = price;
     }
     public void setCategory(String category) {
@@ -34,7 +41,7 @@ public class DishForm {
     public String getDescription() {
         return description;
     }
-    public Integer getPrice() {
+    public BigDecimal getPrice() {
         return price;
     }
     public String getCategory() {

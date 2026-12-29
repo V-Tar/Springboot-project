@@ -4,6 +4,8 @@ import jakarta.persistence.Id;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 
+import java.math.BigDecimal;
+
 @Entity
 public class Dish {
 
@@ -13,13 +15,13 @@ public class Dish {
     private int id;
     private String name;
     private String description;
-    private int price;
+    private BigDecimal price;
     private String category;
 
     protected Dish() {
     }
 
-    public Dish(String name, String description, int price, String category) {
+    public Dish(String name, String description, BigDecimal price, String category) {
         this.name = name;
         this.description = description;
         this.price = price;
@@ -38,7 +40,7 @@ public class Dish {
         return description;
     }
 
-    public int getPrice() {
+    public BigDecimal getPrice() {
         return price;
     }
 
