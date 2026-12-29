@@ -3,6 +3,7 @@ package com.example.demo.controller;
 import com.example.demo.form.DishForm;
 import com.example.demo.model.Dish;
 import com.example.demo.service.DishService;
+import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -25,7 +26,7 @@ public class StaffDishController {
         return "staff/dish-form";
     }
     @PostMapping
-    public String saveDish(@ModelAttribute("dishForm") DishForm form) {
+    public String saveDish(@Valid @ModelAttribute ("dishForm") DishForm form) {
         Dish saved = dishService.saveDish(form);
         return "redirect:/menu/" + saved.getId();
     }
