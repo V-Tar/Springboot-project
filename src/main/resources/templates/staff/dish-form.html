@@ -22,6 +22,7 @@
         <div class="mb-3">
             <label class="form-label" for="name">Name</label>
             <input class="form-control" id="name" type="text" th:field="*{name}">
+            <div class="text-danger small mt-1" th:errors="*{name}"></div>
         </div>
 
         <div class="mb-3">
@@ -32,11 +33,13 @@
         <div class="mb-3">
             <label class="form-label" for="price">Price (kr)</label>
             <input class="form-control" id="price" type="number" th:field="*{price}">
+            <div class="text-danger small mt-1" th:errors="*{price}"></div>
         </div>
 
         <div class="mb-3">
             <label class="form-label" for="category">Category</label>
             <input class="form-control" id="category" type="text" th:field="*{category}">
+            <div class="text-danger small mt-1" th:errors="*{category}"></div>
         </div>
 
         <button class="btn btn-primary" type="submit">Save dish</button>
