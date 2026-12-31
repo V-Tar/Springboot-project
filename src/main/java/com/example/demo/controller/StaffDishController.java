@@ -7,16 +7,14 @@ import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
 
 @Controller
 @RequestMapping("/staff/menu")
 public class StaffDishController {
 
     private final DishService dishService;
+
     public StaffDishController(DishService dishService) {
         this.dishService = dishService;
     }
@@ -32,8 +30,28 @@ public class StaffDishController {
         model.addAttribute("dishForm", new DishForm());
         return "staff/dish-form";
     }
+
+    @GetMapping("/{id}/edit")
+    public String editDish(Model model, @PathVariable int id) {
+        Dish dish = dishService.getDishById(id);
+        if (dish == null) {
+            return "redirect:/staff/menu";
+        }
+
+        DishForm form = new DishForm();
+        form.setName(dish.getName());
+        form.setDescription(dish.getDescription());
+        form.setPrice(dish.getPrice());
+        form.setCategory(dish.getCategory());
+
+        model.addAttribute("dishForm", form);
+        model.addAttribute("dishId", id);
+
+        return "staff/dish-edit";
+    }
+
     @PostMapping
-    public String saveDish(@Valid @ModelAttribute ("dishForm") DishForm form, BindingResult result) {
+    public String saveDish(@Valid @ModelAttribute("dishForm") DishForm form, BindingResult result) {
         if (result.hasErrors()) {
             return "staff/dish-form";
         }
