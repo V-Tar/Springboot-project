@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <title>Edit dish</title>
+</head>
+<body class="bg-body-tertiary">
+
+<header class="bg-dark text-white py-3 mb-4">
+    <div class="container">
+        <h1 class="h2 fw-bold mb-0">Edit dish</h1>
+        <p class="text-white-50 mb-0">Staff: change or delete a dish</p>
+    </div>
+</header>
+
+<main class="container pb-5">
+    <form class="card border-0 shadow-sm mx-auto p-4" style="max-width: 32rem;"
+          method="post" th:action="@{/staff/menu/{id}(id=${dishId})}" th:object="${dishForm}">
+
+        <div class="mb-3">
+            <label class="form-label" for="name">Name</label>
+            <input class="form-control" id="name" type="text" th:field="*{name}">
+            <div class="text-danger small mt-1" th:errors="*{name}"></div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label" for="description">Description</label>
+            <textarea class="form-control" id="description" rows="3" th:field="*{description}"></textarea>
+            <div class="text-danger small mt-1" th:errors="*{description}"></div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label" for="price">Price (kr)</label>
+            <input class="form-control" id="price" type="number" step="0.01" th:field="*{price}">
+            <div class="text-danger small mt-1" th:errors="*{price}"></div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label" for="category">Category</label>
+            <select class="form-select" id="category" th:field="*{category}">
+                <option value="">Choose a category</option>
+                <option value="Starter">Starter</option>
+                <option value="Main">Main</option>
+                <option value="Dessert">Dessert</option>
+            </select>
+            <div class="text-danger small mt-1" th:errors="*{category}"></div>
+        </div>
+
+        <div class="d-flex gap-2">
+            <button class="btn btn-primary px-4" type="submit">Save</button>
+            <button class="btn btn-outline-danger" type="submit" formnovalidate
+                    th:formaction="@{/staff/menu/{id}/delete(id=${dishId})}"
+                    onclick="return confirm('Delete this dish?')">Delete</button>
+        </div>
+    </form>
+</main>
+</body>
+</html>

@@ -21,6 +21,12 @@ public class StaffDishController {
         this.dishService = dishService;
     }
 
+    @GetMapping
+    public String dishes(Model model) {
+        model.addAttribute("dishes", dishService.getAllDishes());
+        return "staff/dish-list";
+    }
+
     @GetMapping("/new")
     public String newDish(Model model) {
         model.addAttribute("dishForm", new DishForm());
@@ -31,8 +37,7 @@ public class StaffDishController {
         if (result.hasErrors()) {
             return "staff/dish-form";
         }
-        Dish saved = dishService.saveDish(form);
-
-        return "redirect:/menu/" + saved.getId();
+        dishService.saveDish(form);
+        return "redirect:/staff/menu";
     }
 }

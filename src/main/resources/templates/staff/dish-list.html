@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <title>Manage menu</title>
+</head>
+<body class="bg-body-tertiary">
+
+<header class="bg-dark text-white py-3 mb-4">
+    <div class="container d-flex justify-content-between align-items-center">
+        <div>
+            <h1 class="h2 fw-bold mb-0">Manage menu</h1>
+            <p class="text-white-50 mb-0">Staff: all dishes on the menu</p>
+        </div>
+        <a class="btn btn-primary" th:href="@{/staff/menu/new}">New dish</a>
+    </div>
+</header>
+
+<main class="container pb-5">
+    <div class="alert alert-info" th:if="${#lists.isEmpty(dishes)}">
+        There are no dishes yet.
+    </div>
+
+    <div class="card border-0 shadow-sm" th:unless="${#lists.isEmpty(dishes)}">
+        <table class="table align-middle mb-0">
+            <thead>
+            <tr>
+                <th>Name</th>
+                <th>Category</th>
+                <th class="text-end">Price</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="dish : ${dishes}">
+                <td class="text-break" th:text="${dish.name}">Dish name</td>
+                <td th:text="${dish.category}">Category</td>
+                <td class="text-end text-nowrap"><span th:text="${dish.price}">0</span> kr</td>
+                <td class="text-end">
+                    <a class="btn btn-outline-primary btn-sm" th:href="@{/staff/menu/{id}/edit(id=${dish.id})}">Edit</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>
