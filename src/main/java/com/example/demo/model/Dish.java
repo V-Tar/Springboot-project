@@ -28,6 +28,13 @@ public class Dish {
         this.category = category;
     }
 
+    public void update(String name, String description, BigDecimal price, String category) {
+        this.name = name;
+        this.description = description;
+        this.price = price;
+        this.category = category;
+    }
+
     public int getId() {
         return id;
     }

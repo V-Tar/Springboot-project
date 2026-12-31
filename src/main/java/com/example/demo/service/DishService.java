@@ -22,4 +22,13 @@ public class DishService {
     public Dish saveDish(DishForm form) {
         return dishRepository.save(new Dish(form.getName(), form.getDescription(), form.getPrice(), form.getCategory()));
     }
+    public Dish updateDish(int id, DishForm form) {
+        Dish dish = getDishById(id);
+        if (dish == null) {
+            return null;
+        }
+        dish.update(form.getName(), form.getDescription(), form.getPrice(), form.getCategory());
+        return dishRepository.save(dish);
+    }
+
 }
